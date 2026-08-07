@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Study Planner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#74b9ff,#0984e3);
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 8px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#1565c0;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#555;
+    margin-bottom:25px;
+}
+
+.section{
+    background:#eef7ff;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:#1976d2;
+    margin-bottom:15px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input[type=text]{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #90caf9;
+    border-radius:6px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2196f3;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #bbdefb;
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f5fbff;
+}
+
+tr:nth-child(odd){
+    background:#e3f2fd;
+}
+
+select{
+    padding:6px;
+    border-radius:5px;
+}
+
+button{
+    background:#2196f3;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+#result{
+    margin-top:15px;
+    color:#0d47a1;
+    line-height:1.8;
+}
+
+.quote{
+    background:#e3f2fd;
+    border-left:6px solid #2196f3;
+    padding:20px;
+    border-radius:8px;
+    text-align:center;
+    color:#0d47a1;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Student Study Planner</h1>
+
+<p class="subtitle">
+Organize your study schedule and complete your daily learning goals.
+</p>
+
+<div class="section">
+
+<h2> Today's Goal</h2>
+
+<label>Goal</label>
+
+<input type="text" placeholder="Example: Complete Maths Chapter 5 and Science Notes">
+
+</div>
+
+<div class="section">
+
+<h2> Study Schedule</h2>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Time</th>
+<th>Priority</th>
+<th>Done</th>
+</tr>
+
+<tr>
+<td><input type="text" placeholder="Mathematics"></td>
+<td><input type="text" placeholder="4 PM - 5 PM"></td>
+<td>
+<select>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</td>
+<td><input type="checkbox" class="task"></td>
+</tr>
+
+<tr>
+<td><input type="text" placeholder="Science"></td>
+<td><input type="text" placeholder="5 PM - 6 PM"></td>
+<td>
+<select>
+<option>Medium</option>
+<option>High</option>
+<option>Low</option>
+</select>
+</td>
+<td><input type="checkbox" class="task"></td>
+</tr>
+
+<tr>
+<td><input type="text" placeholder="English"></td>
+<td><input type="text" placeholder="6 PM - 7 PM"></td>
+<td>
+<select>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+</td>
+<td><input type="checkbox" class="task"></td>
+</tr>
+
+<tr>
+<td><input type="text" placeholder="Computer Science"></td>
+<td><input type="text" placeholder="7 PM - 8 PM"></td>
+<td>
+<select>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</td>
+<td><input type="checkbox" class="task"></td>
+</tr>
+
+<tr>
+<td><input type="text" placeholder="Revision"></td>
+<td><input type="text" placeholder="8 PM - 9 PM"></td>
+<td>
+<select>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</td>
+<td><input type="checkbox" class="task"></td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2> Study Progress</h2>
+
+<button onclick="calculateProgress()">Calculate Progress</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<div class="quote">
+
+<strong>Quote of the Day</strong>
+
+<br><br>
+
+"Success is the result of consistent effort and disciplined learning."
+
+</div>
+
+</div>
+
+<script>
+
+function calculateProgress(){
+
+    let tasks = document.querySelectorAll(".task");
+
+    let completed = 0;
+
+    for(let i=0;i<tasks.length;i++){
+
+        if(tasks[i].checked){
+
+            completed++;
+
+        }
+
+    }
+
+    let total = tasks.length;
+
+    let remaining = total - completed;
+
+    let percent = Math.round((completed/total)*100);
+
+    let message="";
+
+    if(percent==100){
+
+        message=" Excellent! You completed all your tasks.";
+
+    }
+
+    else if(percent>=60){
+
+        message=" Good Job! Keep Going.";
+
+    }
+
+    else{
+
+        message=" Keep Studying! You Can Do It.";
+
+    }
+
+    document.getElementById("result").innerHTML=
+
+    "<b>Total Tasks :</b> "+total+
+
+    "<br><b>Completed Tasks :</b> "+completed+
+
+    "<br><b>Remaining Tasks :</b> "+remaining+
+
+    "<br><b>Progress :</b> "+percent+"%"+
+
+    "<br><br><b>"+message+"</b>";
+
+}
+
+</script>
+
+</body>
+
+</html>
